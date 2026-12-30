@@ -1,1 +1,260 @@
-<h1>Coming Soon!</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Get rkyyKit</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 90px;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.logo span {
+    color: #777;
+}
+
+.back {
+    color: #999;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 23px;
+    background: linear-gradient(145deg, #303030, #151515);
+    border: 1px solid #383838;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #929292;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.install {
+    display: block;
+    text-align: center;
+    background: #f5f5f5;
+    color: #090909;
+    padding: 16px;
+    border-radius: 15px;
+    margin-top: 35px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.install:hover {
+    transform: scale(1.02);
+    opacity: .85;
+}
+
+.install.disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+.info {
+    margin-top: 15px;
+    padding: 19px;
+    border-radius: 17px;
+    background: #151515;
+    border: 1px solid #292929;
+}
+
+.info-title {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    margin-top: 60px;
+    color: #666;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Scroll transitions */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(4px);
+    transition: .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.reveal.exit-up {
+    opacity: 0;
+    transform: translateY(-20px);
+    filter: blur(4px);
+}
+
+.reveal.exit-down {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="top reveal">
+        <div class="logo">rkyy<span>Tech</span></div>
+        <a class="back" href="/">← Home</a>
+    </header>
+
+    <main>
+        <div class="icon reveal">⚙️</div>
+
+        <h1 class="reveal">Get rkyyKit.</h1>
+
+        <p class="description reveal">
+            Your tools, your device, your experience.
+            Download and install rkyyKit directly
+            on your iOS device.
+        </p>
+
+        <a class="install disabled reveal"
+           href="javascript:void(0)"
+           id="install">
+            Install rkyyKit ↗
+        </a>
+
+        <div class="info reveal">
+            <div class="info-title">Installation information</div>
+            <p>
+                • iOS app distribution via OTA<br>
+                • Signed with a free Apple ID<br>
+                • Signing expires after approximately 7 days<br>
+                • Requires a renewed signature after expiration
+            </p>
+        </div>
+
+        <div class="info reveal">
+            <div class="info-title">Before installing</div>
+            <p>
+                Open this page in Safari on your iPhone.
+                Follow the iOS installation prompt when
+                the signed installation is available.
+            </p>
+        </div>
+    </main>
+
+    <footer class="reveal">
+        © 2026 rkyyTech · rkyyKit
+    </footer>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        const el = entry.target;
+
+        if (entry.isIntersecting) {
+            el.classList.remove("exit-up", "exit-down");
+            el.classList.add("visible");
+        } else {
+            el.classList.remove("visible");
+            el.classList.add(
+                entry.boundingClientRect.top < 0
+                    ? "exit-up"
+                    : "exit-down"
+            );
+        }
+    });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+// Configure once your IPA and manifest are hosted.
+const manifestURL = "https://rkyytech.vercel.app/manifest.plist";
+
+const installButton = document.getElementById("install");
+
+// Keep disabled until the manifest and signed IPA are deployed.
+const otaReady = false;
+
+if (otaReady) {
+    installButton.classList.remove("disabled");
+    installButton.href =
+        "itms-services://?action=download-manifest&url=" +
+        encodeURIComponent(manifestURL);
+}
+</script>
+
+</body>
+</html>
