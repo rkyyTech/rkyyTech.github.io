@@ -1,1 +1,0 @@
-# rkyyTech.github.io
